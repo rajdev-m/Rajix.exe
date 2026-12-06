@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{836C1D0A-3272-4A22-BB0B-14A7F1A1D322}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>MouseFilterDriver</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <TargetPlatformVersion>10.0.26100.0</TargetPlatformVersion>
+    <WdkRoot>C:\Program Files (x86)\Windows Kits\10</WdkRoot>
+    <WdkVersion>10.0.28000.0</WdkVersion>
+    <KmdfVersion>1.35</KmdfVersion>
+    <EnableTestSign>true</EnableTestSign>
+    <SignMode>Off</SignMode>
+    <SkipPackageVerification>true</SkipPackageVerification>
+    <EnableInf2cat>false</EnableInf2cat>
+    <EnableTestSign>true</EnableTestSign>
+    <KMDF_VERSION_MAJOR>1</KMDF_VERSION_MAJOR>
+    <KMDF_VERSION_MINOR>35</KMDF_VERSION_MINOR>
+    <KMDF_LIB_PATH>$(WdkRoot)\Lib\wdf\kmdf\x64\</KMDF_LIB_PATH>
+    <WDKContentRoot>$(WdkRoot)\</WDKContentRoot>
+    <WDKBuildFolder>$(WdkVersion)</WDKBuildFolder>
+    <IsKernelModeToolset>true</IsKernelModeToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Driver</ConfigurationType>
+    <DriverType>KMDF</DriverType>
+    <PlatformToolset>v143</PlatformToolset>
+    <TargetVersion>Windows10</TargetVersion>
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Driver</ConfigurationType>
+    <DriverType>KMDF</DriverType>
+    <PlatformToolset>v143</PlatformToolset>
+    <TargetVersion>Windows10</TargetVersion>
+    <UseDebugLibraries>false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="$(WdkRoot)\build\$(WdkVersion)\WindowsDriver.Default.props" />
+  <Import Project="$(WdkRoot)\build\$(WdkVersion)\WindowsDriver.Common.props" />
+  <Import Project="$(WdkRoot)\build\$(WdkVersion)\WindowsDriver.KernelMode.Default.props" />
+  <Import Project="$(WdkRoot)\build\$(WdkVersion)\WindowsDriver.KernelMode.props" />
+  <Import Project="$(WdkRoot)\build\$(WdkVersion)\WindowsDriver.KernelMode.LateEvaluation.props" />
+  <Import Project="$(WdkRoot)\build\$(WdkVersion)\WindowsDriver.LateEvaluation.props" />
+  <PropertyGroup>
+    <TargetName>MouseFilterDriver</TargetName>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <TargetPlatformVersion>10.0.26100.0</TargetPlatformVersion>
+    <WdkRoot>C:\Program Files (x86)\Windows Kits\10</WdkRoot>
+    <WdkVersion>10.0.26100.0</WdkVersion>
+    <KmdfVersion>1.35</KmdfVersion>
+    <OutDir>$(ProjectDir)$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <DisableSpecificWarnings>4324;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <AdditionalIncludeDirectories>$(WdkRoot)\Include\$(WdkVersion)\km;$(WdkRoot)\Include\$(WdkVersion)\shared;$(WdkRoot)\Include\$(WindowsTargetPlatformVersion)\shared;$(WdkRoot)\Include\$(WindowsTargetPlatformVersion)\um;$(WdkRoot)\Include\wdf\kmdf\$(KmdfVersion);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_WIN64;_AMD64_;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>$(WdkRoot)\Lib\$(WdkVersion)\km\x64;$(WdkRoot)\Lib\wdf\kmdf\x64\$(KmdfVersion);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>ntoskrnl.lib;hal.lib;wmilib.lib;WdfDriverEntry.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="MouseFilterDriver.c" />
+    <Inf Include="MouseFilterDriver.inf" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="$(WdkRoot)\build\$(WdkVersion)\WindowsDriver.Common.targets" />
+</Project>

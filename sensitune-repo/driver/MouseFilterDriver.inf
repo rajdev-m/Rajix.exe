@@ -1,0 +1,50 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=Mouse
+ClassGuid={4D36E96F-E325-11CE-BFC1-08002BE10318}
+Provider=%ManufacturerName%
+CatalogFile=MouseFilterDriver.cat
+DriverVer=09/27/2026,1.0.0.0
+
+[Manufacturer]
+%ManufacturerName%=Standard,NTamd64
+
+[Standard.NTamd64]
+; Replace this with the actual mouse hardware ID before installation.
+%DeviceName%=MouseFilter_Install, HID\VID_XXXX&PID_XXXX
+
+[MouseFilter_Install.NT]
+CopyFiles=MouseFilter_Device.NT
+AddReg=MouseFilter_Device.NT.AddReg
+
+[MouseFilter_Install.NT.Services]
+AddService=MouseFilterDriver,0x00000002,MouseFilterDriver_Service_Inst
+
+[MouseFilterDriver_Service_Inst]
+DisplayName=%ServiceName%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\MouseFilterDriver.sys
+LoadOrderGroup=Pointer Class
+
+[MouseFilter_Device.NT]
+MouseFilterDriver.sys
+
+[MouseFilter_Device.NT.AddReg]
+HKR,,UpperFilters,0x00010000,"MouseFilterDriver"
+
+[DestinationDirs]
+MouseFilter_Device.NT=12
+
+[SourceDisksNames]
+1=%DiskName%,,,
+
+[SourceDisksFiles]
+MouseFilterDriver.sys=1
+
+[Strings]
+ManufacturerName="MouseFilterDriver"
+DeviceName="Mouse Filter Driver"
+ServiceName="Mouse Filter Driver"
+DiskName="Mouse Filter Driver Installation Disk"
