@@ -41,6 +41,9 @@ Get-FileHash .\Rajix-v1.0.0-win-x64.zip
 - Windows 10/11 x64
 - Administrator rights
 - Secure Boot **disabled** (needed for test signing)
+-Press Win + R, type ms-settings:developers, and press Enter.
+On For developers, turn Developer Mode on and confirm the prompt.
+Run build.bat again.
 
 ## Installation (self-signed driver)
 
